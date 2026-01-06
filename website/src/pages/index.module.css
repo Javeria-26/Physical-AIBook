@@ -1,0 +1,233 @@
+/**
+ * CSS files with the .module.css suffix will be treated as CSS modules
+ * and scoped locally.
+ */
+
+.heroBanner {
+  padding: 6rem 0;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+  color: white;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Add radial glow effect */
+.heroBanner::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 800px;
+  height: 800px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(101, 45, 147, 0.4) 0%, rgba(101, 45, 147, 0) 70%);
+  z-index: 0;
+}
+
+@media screen and (max-width: 996px) {
+  .heroBanner {
+    padding: 3rem 1rem;
+    min-height: auto;
+  }
+
+  .heroBanner::before {
+    width: 500px;
+    height: 500px;
+  }
+}
+
+.heroContent {
+  max-width: 800px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.mainTitle {
+  font-size: 3.5rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  letter-spacing: -0.02em;
+  text-align: center;
+  background: linear-gradient(90deg, #a18cd1 0%, #fbc2eb 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-fill-color: transparent;
+  margin-top: 0;
+}
+
+@media screen and (max-width: 996px) {
+  .mainTitle {
+    font-size: 2.5rem;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .mainTitle {
+    font-size: 2rem;
+  }
+
+  .heroBanner {
+    padding: 2rem 0.5rem;
+  }
+
+  .subtitle {
+    font-size: 1.25rem;
+  }
+
+  .authorInfo {
+    padding: 1rem;
+    margin: 1.5rem 0;
+  }
+
+  .authorText {
+    font-size: 1rem;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .mainTitle {
+    font-size: 1.75rem;
+  }
+
+  .heroBanner {
+    padding: 1.5rem 0.25rem;
+  }
+
+  .subtitle {
+    font-size: 1.1rem;
+  }
+
+  .authorInfo {
+    padding: 0.75rem;
+    margin: 1rem 0;
+  }
+
+  .authorText {
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+
+  .buttons {
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+  }
+}
+
+.subtitle {
+  font-size: 1.5rem;
+  font-weight: 400;
+  margin-bottom: 1.5rem;
+  color: #e0e7ff;
+  text-align: center;
+  text-shadow: 0 0 10px rgba(161, 140, 209, 0.3);
+}
+
+.authorInfo {
+  margin: 2rem 0;
+  padding: 1.5rem;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  border-left: 4px solid #a18cd1;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(161, 140, 209, 0.2);
+}
+
+.authorText {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: #e0e7ff;
+  margin: 0;
+  text-align: center;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+  justify-content: center;
+  margin-top: 2rem;
+}
+
+@media screen and (max-width: 768px) {
+  .buttons {
+    flex-direction: column;
+  }
+}
+
+/* Additional responsive adjustments for smaller screens */
+@media screen and (max-width: 480px) {
+  .buttons {
+    width: 100%;
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+.featuresSection {
+  padding: 4rem 0;
+  background: linear-gradient(135deg, #0f0c29 0%, #302b63 100%);
+  color: white;
+}
+
+@media screen and (max-width: 996px) {
+  .featuresSection {
+    padding: 2rem 0;
+  }
+}
+
+.featuresSection h3 {
+  color: #fbc2eb;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.featuresSection p {
+  color: #e0e7ff;
+  line-height: 1.6;
+}
+
+/* Add subtle animation effects */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.heroContent {
+  animation: fadeInUp 0.8s ease-out;
+}
+
+/* Enhanced button styles */
+.button--secondary {
+  background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%);
+  border: none;
+  color: white;
+}
+
+.button--primary {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border: none;
+  color: white;
+}
+
+.button--secondary:hover,
+.button--primary:hover {
+  opacity: 0.9;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(161, 140, 209, 0.3);
+  transition: all 0.3s ease;
+}

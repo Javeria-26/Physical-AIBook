@@ -1,0 +1,23 @@
+{
+  "extends": [
+    "@docusaurus",
+    "prettier",
+    "eslint:recommended",
+    "@typescript-eslint/recommended"
+  ],
+  "plugins": ["prettier", "@typescript-eslint"],
+  "rules": {
+    "prettier/prettier": "error",
+    "@typescript-eslint/no-unused-vars": "warn",
+    "no-console": "warn"
+  },
+  "parser": "@typescript-eslint/parser",
+  "env": {
+    "browser": true,
+    "node": true,
+    "es6": true
+  },
+  "globals": {
+    "JSX": true
+  }
+}

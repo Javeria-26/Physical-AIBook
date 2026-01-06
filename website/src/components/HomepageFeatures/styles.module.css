@@ -1,0 +1,38 @@
+.features {
+  display: flex;
+  align-items: center;
+  padding: 2rem 0;
+  width: 100%;
+}
+
+@media (max-width: 768px) {
+  .features {
+    flex-direction: column;
+    padding: 1.5rem 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .features {
+    padding: 1rem 0;
+  }
+}
+
+.featureSvg {
+  height: 200px;
+  width: 200px;
+}
+
+@media (max-width: 768px) {
+  .featureSvg {
+    height: 150px;
+    width: 150px;
+  }
+}
+
+@media (max-width: 480px) {
+  .featureSvg {
+    height: 100px;
+    width: 100px;
+  }
+}

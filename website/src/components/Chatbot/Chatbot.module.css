@@ -1,0 +1,391 @@
+.chatbotContainer {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  max-width: 800px;
+  margin: 2rem auto;
+  display: flex;
+  flex-direction: column;
+  height: 600px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.dark {
+  border-color: #555;
+  background-color: #1a1a1a;
+  color: #fff;
+}
+
+.light {
+  background-color: #fff;
+  color: #333;
+}
+
+.chatHeader {
+  padding: 1rem;
+  border-bottom: 1px solid #ddd;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #f8f9fa;
+}
+
+.dark .chatHeader {
+  background-color: #2d2d2d;
+  border-bottom-color: #555;
+}
+
+.chatHeader h3 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.clearButton {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  padding: 0.25rem 0.75rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.875rem;
+}
+
+.clearButton:hover {
+  background-color: #0056b3;
+}
+
+.selectedTextPreview {
+  padding: 0.5rem 1rem;
+  background-color: #e9ecef;
+  font-size: 0.875rem;
+  border-bottom: 1px solid #ddd;
+}
+
+.dark .selectedTextPreview {
+  background-color: #333;
+  border-bottom-color: #555;
+}
+
+.selectedTextPreview p {
+  margin: 0.25rem 0 0 0;
+  font-style: italic;
+}
+
+.messagesContainer {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1rem;
+}
+
+.message {
+  margin-bottom: 1rem;
+  display: flex;
+}
+
+.userMessage {
+  justify-content: flex-end;
+}
+
+.assistantMessage {
+  justify-content: flex-start;
+}
+
+.messageContent {
+  max-width: 80%;
+  padding: 0.75rem;
+  border-radius: 8px;
+  line-height: 1.5;
+}
+
+.userMessage .messageContent {
+  background-color: #007bff;
+  color: white;
+  border-bottom-right-radius: 0;
+}
+
+.assistantMessage .messageContent {
+  background-color: #f8f9fa;
+  color: #333;
+  border-bottom-left-radius: 0;
+}
+
+.dark .assistantMessage .messageContent {
+  background-color: #2d2d2d;
+  color: #fff;
+}
+
+.sources {
+  margin-top: 0.5rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid #ddd;
+  font-size: 0.875rem;
+}
+
+.dark .sources {
+  border-top-color: #555;
+}
+
+.sources summary {
+  cursor: pointer;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.sources ul {
+  margin: 0.25rem 0 0 0;
+  padding-left: 1rem;
+}
+
+.sources li {
+  margin-bottom: 0.25rem;
+}
+
+.typingIndicator {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 20px;
+}
+
+.typingIndicator div {
+  width: 8px;
+  height: 8px;
+  margin: 0 3px;
+  background-color: #999;
+  border-radius: 50%;
+  display: inline-block;
+  animation: typing 1.4s infinite ease-in-out both;
+}
+
+.typingIndicator div:nth-child(1) {
+  animation-delay: -0.32s;
+}
+
+.typingIndicator div:nth-child(2) {
+  animation-delay: -0.16s;
+}
+
+@keyframes typing {
+  0%, 80%, 100% {
+    transform: scale(0);
+  }
+  40% {
+    transform: scale(1);
+  }
+}
+
+.inputForm {
+  padding: 1rem;
+  border-top: 1px solid #ddd;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.dark .inputForm {
+  border-top-color: #555;
+}
+
+.textInput {
+  flex: 1;
+  padding: 0.75rem;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  resize: none;
+  font-family: inherit;
+}
+
+.dark .textInput {
+  background-color: #2d2d2d;
+  border-color: #555;
+  color: #fff;
+}
+
+.textInput:focus {
+  outline: none;
+  border-color: #007bff;
+  box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+}
+
+.sendButton {
+  padding: 0.75rem 1rem;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.sendButton:hover:not(:disabled) {
+  background-color: #0056b3;
+}
+
+.sendButton:disabled {
+  background-color: #6c757d;
+  cursor: not-allowed;
+}
+
+@media (max-width: 768px) {
+  .chatbotContainer {
+    margin: 1rem 0.5rem;
+    height: 500px;
+    max-width: calc(100% - 1rem);
+  }
+
+  .chatHeader {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .messageContent {
+    max-width: 90%;
+  }
+}
+
+/* Additional responsive improvements for smaller devices */
+@media (max-width: 480px) {
+  .chatbotContainer {
+    margin: 0.5rem 0.25rem;
+    height: 400px;
+    max-width: calc(100% - 0.5rem);
+  }
+
+  .chatHeader {
+    padding: 0.75rem;
+  }
+
+  .chatHeader h3 {
+    font-size: 1rem;
+  }
+
+  .clearButton {
+    padding: 0.2rem 0.5rem;
+    font-size: 0.75rem;
+  }
+
+  .selectedTextPreview {
+    padding: 0.25rem 0.5rem;
+    font-size: 0.75rem;
+  }
+
+  .messagesContainer {
+    padding: 0.5rem;
+  }
+
+  .messageContent {
+    padding: 0.5rem;
+    font-size: 0.875rem;
+  }
+
+  .inputForm {
+    padding: 0.5rem;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .textInput {
+    padding: 0.5rem;
+    font-size: 0.875rem;
+  }
+
+  .sendButton {
+    padding: 0.5rem;
+    font-size: 0.875rem;
+  }
+}
+
+/* Responsive improvements for very small devices */
+@media (max-width: 360px) {
+  .chatbotContainer {
+    margin: 0.25rem;
+    height: 350px;
+    border-radius: 4px;
+  }
+
+  .chatHeader {
+    padding: 0.5rem;
+  }
+
+  .chatHeader h3 {
+    font-size: 0.875rem;
+  }
+
+  .clearButton {
+    padding: 0.15rem 0.3rem;
+    font-size: 0.7rem;
+  }
+
+  .selectedTextPreview {
+    padding: 0.25rem;
+    font-size: 0.7rem;
+  }
+
+  .selectedTextPreview p {
+    margin: 0.1rem 0 0 0;
+    font-size: 0.7rem;
+  }
+
+  .messagesContainer {
+    padding: 0.25rem;
+  }
+
+  .messageContent {
+    padding: 0.3rem;
+    font-size: 0.75rem;
+  }
+
+  .sources {
+    font-size: 0.75rem;
+  }
+
+  .sources ul {
+    padding-left: 0.5rem;
+  }
+
+  .inputForm {
+    padding: 0.25rem;
+    gap: 0.15rem;
+  }
+
+  .textInput {
+    padding: 0.3rem;
+    font-size: 0.75rem;
+  }
+
+  .sendButton {
+    padding: 0.3rem 0.5rem;
+    font-size: 0.75rem;
+  }
+}
+
+/* Responsive improvements for larger screens */
+@media (min-width: 1200px) {
+  .chatbotContainer {
+    max-width: 900px;
+    height: 650px;
+  }
+}
+
+/* Responsive adjustments for different screen ratios */
+@media (max-aspect-ratio: 1/1) {
+  /* Portrait mode adjustments */
+  .chatbotContainer {
+    height: 60vh;
+    width: 95%;
+  }
+}
+
+/* Touch-friendly adjustments */
+@media (hover: none) and (pointer: coarse) {
+  .clearButton,
+  .sendButton {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+/* Reduce motion for users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .typingIndicator div {
+    animation: none;
+  }
+}
